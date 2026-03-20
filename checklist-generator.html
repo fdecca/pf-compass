@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PF Compass — Checklist Generator</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.5in 0.6in;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    line-height: 1.45;
+    background: #f5f7fa;
+  }
+
+  /* ==================== INPUT FORM (hidden when printing) ==================== */
+  .input-form {
+    max-width: 700px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    padding: 30px 36px;
+  }
+  @media print { .input-form { display: none !important; } }
+
+  .input-form h1 {
+    font-size: 22pt;
+    color: #1b3a5c;
+    margin-bottom: 4px;
+  }
+  .input-form .tagline {
+    color: #888;
+    font-size: 10pt;
+    margin-bottom: 24px;
+  }
+  .form-section {
+    margin-bottom: 20px;
+  }
+  .form-section h3 {
+    font-size: 11pt;
+    color: #1b3a5c;
+    border-bottom: 2px solid #e0e6ed;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .form-grid.three-col {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+  }
+  .form-field.full-width {
+    grid-column: span 2;
+  }
+  .form-field label {
+    font-size: 9pt;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .form-field input, .form-field select {
+    padding: 8px 10px;
+    border: 1.5px solid #d0d7e0;
+    border-radius: 5px;
+    font-size: 10.5pt;
+    font-family: inherit;
+    color: #1a1a1a;
+    background: #fafbfc;
+    transition: border-color 0.2s;
+  }
+  .form-field input:focus, .form-field select:focus {
+    outline: none;
+    border-color: #4a7cb5;
+    background: #fff;
+  }
+
+  /* EASE toggle */
+  .ease-toggle {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .ease-toggle button {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #d0d7e0;
+    border-radius: 8px;
+    background: #fafbfc;
+    font-size: 11pt;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .ease-toggle button.active {
+    border-color: #1b3a5c;
+    background: #1b3a5c;
+    color: #fff;
+  }
+  .ease-toggle button:hover:not(.active) {
+    border-color: #4a7cb5;
+    color: #1b3a5c;
+  }
+
+  /* Carrier checkboxes */
+  .carrier-checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 6px 12px;
+  }
+  .carrier-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9.5pt;
+  }
+  .carrier-check input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Generate button */
+  .generate-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #1b3a5c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13pt;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s;
+    margin-top: 10px;
+  }
+  .generate-btn:hover {
+    background: #2a5580;
+  }
+
+  /* ==================== PRINTABLE OUTPUT ==================== */
+  .output {
+    display: none;
+    background: #fff;
+  }
+  .output.visible {
+    display: block;
+    max-width: 780px;
+    margin: 20px auto;
+    padding: 30px 36px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border-radius: 10px;
+  }
+  @media print {
+    body { background: #fff; }
+    .output { display: block !important; max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+    .output .print-controls { display: none !important; }
+  }
+
+  /* Print controls bar */
+  .print-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #e0e6ed;
+  }
+  .print-controls button {
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 10.5pt;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-print {
+    background: #1b3a5c;
+    color: #fff;
+  }
+  .btn-print:hover { background: #2a5580; }
+  .btn-back {
+    background: #e0e6ed;
+    color: #1b3a5c;
+  }
+  .btn-back:hover { background: #d0d7e0; }
+
+  /* Cover */
+  .cover {
+    text-align: center;
+    padding: 100px 0 60px;
+    page-break-after: always;
+  }
+  .cover h1 {
+    font-size: 28pt;
+    color: #1b3a5c;
+    margin-bottom: 8px;
+  }
+  .cover .line {
+    width: 80px;
+    height: 3px;
+    background: #1b3a5c;
+    margin: 20px auto;
+  }
+  .cover h2 {
+    font-size: 16pt;
+    color: #4a7cb5;
+    font-weight: 400;
+  }
+  .cover .group-label {
+    font-size: 14pt;
+    color: #1a1a1a;
+    margin-top: 30px;
+    font-weight: 600;
+  }
+  .cover .group-sub {
+    font-size: 11pt;
+    color: #888;
+    margin-top: 6px;
+  }
+  .cover .ease-badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 10pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .ease-badge.yes { background: #e3f2e8; color: #1a7a3a; }
+  .ease-badge.no { background: #fde8e8; color: #a03030; }
+
+  /* Section headers */
+  h2.section-title {
+    font-size: 16pt;
+    color: #1b3a5c;
+    border-bottom: 2.5px solid #1b3a5c;
+    padding-bottom: 6px;
+    margin: 0 0 16px 0;
+  }
+  h3.phase-title {
+    font-size: 12pt;
+    color: #fff;
+    background: #1b3a5c;
+    padding: 6px 14px;
+    margin: 18px 0 10px 0;
+    border-radius: 3px;
+  }
+  h4.sub-phase {
+    font-size: 10.5pt;
+    color: #1b3a5c;
+    margin: 12px 0 6px 0;
+    font-style: italic;
+  }
+
+  /* Group info box */
+  .group-info {
+    border: 1.5px solid #1b3a5c;
+    border-radius: 5px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .group-info-title {
+    background: #1b3a5c;
+    color: #fff;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 11pt;
+  }
+  .group-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .group-info-field {
+    padding: 6px 14px;
+    border-bottom: 1px solid #ddd;
+    font-size: 10pt;
+  }
+  .group-info-field:nth-child(odd) { border-right: 1px solid #ddd; }
+  .group-info-field label { font-weight: 600; color: #1b3a5c; }
+  .group-info-field .val { color: #1a1a1a; }
+
+  /* Checklist */
+  .checklist { margin: 6px 0 6px 4px; }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 4px 0;
+    gap: 8px;
+  }
+  .checkbox {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    min-width: 13px;
+    border: 1.5px solid #555;
+    border-radius: 2px;
+    margin-top: 2px;
+  }
+  .checklist-item .task { flex: 1; font-size: 10pt; }
+  .checklist-item .timeline {
+    font-size: 8.5pt;
+    color: #fff;
+    background: #4a7cb5;
+    border-radius: 10px;
+    padding: 1px 8px;
+    white-space: nowrap;
+    min-width: 55px;
+    text-align: center;
+    height: fit-content;
+    margin-top: 1px;
+  }
+  .checklist-item .timeline:empty {
+    background: none;
+    min-width: 55px;
+  }
+  .date-col {
+    font-size: 8.5pt;
+    color: #888;
+    min-width: 80px;
+    text-align: right;
+  }
+  .date-line {
+    display: inline-block;
+    border-bottom: 1px solid #bbb;
+    width: 70px;
+    height: 12px;
+    vertical-align: bottom;
+  }
+
+  /* Paperwork */
+  .paperwork-section {
+    border: 1.5px solid #ccc;
+    border-radius: 4px;
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .paperwork-header {
+    background: #e8eef5;
+    padding: 5px 12px;
+    font-weight: 700;
+    font-size: 10pt;
+    color: #1b3a5c;
+  }
+  .paperwork-list {
+    padding: 8px 14px;
+    columns: 2;
+    column-gap: 20px;
+  }
+  .paperwork-list .checklist-item { break-inside: avoid; }
+
+  /* Carrier tracking */
+  .carrier-section {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .carrier-section-header {
+    background: #e8eef5;
+    padding: 5px 12px;
+    font-weight: 700;
+    font-size: 10pt;
+    color: #1b3a5c;
+  }
+  .carrier-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .carrier-col:first-child { border-right: 1px solid #ddd; }
+  .carrier-col h5 {
+    background: #f0f4f8;
+    padding: 4px 12px;
+    font-size: 9.5pt;
+    color: #1b3a5c;
+    border-bottom: 1px solid #ddd;
+  }
+  .carrier-col table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+  .carrier-col table td {
+    padding: 3px 12px;
+    border-bottom: 1px solid #eee;
+  }
+  .carrier-col table td:nth-child(2),
+  .carrier-col table td:nth-child(3) {
+    width: 70px;
+    border-left: 1px solid #eee;
+    text-align: center;
+    font-size: 8pt;
+    color: #888;
+  }
+
+  /* Note */
+  .note {
+    background: #fff8e1;
+    border-left: 3px solid #f0a500;
+    padding: 8px 12px;
+    margin: 10px 0;
+    font-size: 9.5pt;
+    color: #6d5a00;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 8pt;
+    color: #999;
+    margin-top: 30px;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+  }
+
+  .page-break { page-break-before: always; }
+
+  /* Hide elements based on EASE selection */
+  .ease-only { display: none; }
+  .no-ease-only { display: none; }
+
+  @media (max-width: 600px) {
+    .input-form { margin: 10px; padding: 20px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid.three-col { grid-template-columns: 1fr 1fr; }
+    .carrier-checks { grid-template-columns: 1fr 1fr; }
+    .form-field.full-width { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== INPUT FORM ==================== -->
+<div class="input-form" id="inputForm">
+  <h1>PF Compass</h1>
+  <p class="tagline">Checklist Generator &mdash; Fill in group details, then generate a printable checklist</p>
+
+  <!-- EASE Toggle -->
+  <div class="ease-toggle">
+    <button type="button" id="btnNoEase" class="active" onclick="setEase(false)">NO EASE</button>
+    <button type="button" id="btnYesEase" onclick="setEase(true)">YES EASE</button>
+  </div>
+
+  <!-- Group Info -->
+  <div class="form-section">
+    <h3>Group Information</h3>
+    <div class="form-grid">
+      <div class="form-field"><label>Group Name</label><input type="text" id="groupName" placeholder="e.g. Acme Corp"></div>
+      <div class="form-field"><label>Renewal Date</label><input type="date" id="renewalDate"></div>
+    </div>
+  </div>
+
+  <!-- Current Carriers -->
+  <div class="form-section">
+    <h3>Current Carriers</h3>
+    <div class="form-grid three-col">
+      <div class="form-field"><label>Medical</label><input type="text" id="carrierMedical" placeholder="e.g. Horizon"></div>
+      <div class="form-field"><label>Dental</label><input type="text" id="carrierDental" placeholder="e.g. Delta"></div>
+      <div class="form-field"><label>Vision</label><input type="text" id="carrierVision" placeholder="e.g. VSP"></div>
+      <div class="form-field"><label>STD</label><input type="text" id="carrierSTD"></div>
+      <div class="form-field"><label>LTD</label><input type="text" id="carrierLTD"></div>
+      <div class="form-field"><label>Life</label><input type="text" id="carrierLife"></div>
+      <div class="form-field full-width"><label>Other</label><input type="text" id="carrierOther"></div>
+    </div>
+  </div>
+
+  <!-- Medical Carriers to Quote -->
+  <div class="form-section">
+    <h3>Medical Carriers to Quote</h3>
+    <div class="carrier-checks" id="medicalCarriers">
+      <label class="carrier-check"><input type="checkbox" value="Horizon"> Horizon</label>
+      <label class="carrier-check"><input type="checkbox" value="Aetna"> Aetna</label>
+      <label class="carrier-check"><input type="checkbox" value="UHC"> UHC</label>
+      <label class="carrier-check"><input type="checkbox" value="AmeriHealth"> AmeriHealth</label>
+      <label class="carrier-check"><input type="checkbox" value="Starmark"> Starmark</label>
+      <label class="carrier-check"><input type="checkbox" value="Allstate"> Allstate</label>
+      <label class="carrier-check"><input type="checkbox" value="Centivo"> Centivo</label>
+      <label class="carrier-check"><input type="checkbox" value="Cigna"> Cigna</label>
+    </div>
+  </div>
+
+  <!-- Ancillary Carriers to Quote -->
+  <div class="form-section">
+    <h3>Ancillary Carriers to Quote</h3>
+    <div class="carrier-checks" id="ancillaryCarriers">
+      <label class="carrier-check"><input type="checkbox" value="Hartford"> Hartford</label>
+      <label class="carrier-check"><input type="checkbox" value="Principal"> Principal</label>
+      <label class="carrier-check"><input type="checkbox" value="Guardian"> Guardian</label>
+      <label class="carrier-check"><input type="checkbox" value="Delta"> Delta</label>
+      <label class="carrier-check"><input type="checkbox" value="SunLife"> SunLife</label>
+      <label class="carrier-check"><input type="checkbox" value="MOO"> MOO</label>
+      <label class="carrier-check"><input type="checkbox" value="MetLife"> MetLife</label>
+      <label class="carrier-check"><input type="checkbox" value="Humana"> Humana</label>
+      <label class="carrier-check"><input type="checkbox" value="Nelligan"> Nelligan</label>
+    </div>
+  </div>
+
+  <button class="generate-btn" onclick="generate()">Generate Checklist</button>
+</div>
+
+<!-- ==================== PRINTABLE OUTPUT ==================== -->
+<div class="output" id="output">
+
+  <!-- Controls -->
+  <div class="print-controls">
+    <button class="btn-back" onclick="goBack()">&#8592; Back to Form</button>
+    <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- Cover Page -->
+  <div class="cover">
+    <h1>PF Compass</h1>
+    <div class="line"></div>
+    <h2>Sales, Renewal &amp; Enrollment<br>Procedure Checklist</h2>
+    <p class="group-label" id="coverGroupName"></p>
+    <p class="group-sub" id="coverRenewalDate"></p>
+    <span class="ease-badge" id="coverEaseBadge"></span>
+  </div>
+
+  <!-- Group Info -->
+  <h2 class="section-title">Small Group Procedure Checklist &mdash; <span id="titleEaseLabel"></span></h2>
+
+  <div class="group-info">
+    <div class="group-info-title">Group Information</div>
+    <div class="group-info-grid">
+      <div class="group-info-field"><label>Group Name:</label> <span class="val" id="outGroupName"></span></div>
+      <div class="group-info-field"><label>Renewal Date:</label> <span class="val" id="outRenewalDate"></span></div>
+      <div class="group-info-field"><label>Medical:</label> <span class="val" id="outMedical"></span></div>
+      <div class="group-info-field"><label>Dental:</label> <span class="val" id="outDental"></span></div>
+      <div class="group-info-field"><label>Vision:</label> <span class="val" id="outVision"></span></div>
+      <div class="group-info-field"><label>STD:</label> <span class="val" id="outSTD"></span></div>
+      <div class="group-info-field"><label>LTD:</label> <span class="val" id="outLTD"></span></div>
+      <div class="group-info-field"><label>Life:</label> <span class="val" id="outLife"></span></div>
+      <div class="group-info-field" style="grid-column: span 2;"><label>Other:</label> <span class="val" id="outOther"></span></div>
+    </div>
+  </div>
+
+  <!-- ===== COLLECT CENSUS ===== -->
+  <h3 class="phase-title">Collect Census</h3>
+  <div class="checklist">
+    <div class="checklist-item ease-only"><span class="timeline">90 days</span><span class="checkbox"></span><span class="task">Pre-renewal call with client &mdash; <strong>ask them to ensure EASE is up to date</strong></span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item no-ease-only"><span class="timeline">90 days</span><span class="checkbox"></span><span class="task">Pre-renewal call with the client</span><span class="date-col"><span class="date-line"></span></span></div>
+
+    <div class="checklist-item ease-only"><span class="timeline">75 days</span><span class="checkbox"></span><span class="task">Confirm with ER that the EASE/census is up to date</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item no-ease-only"><span class="timeline">75 days</span><span class="checkbox"></span><span class="task">Download census from AgencyShield (AS)</span><span class="date-col"><span class="date-line"></span></span></div>
+
+    <div class="checklist-item ease-only"><span class="timeline">75 days</span><span class="checkbox"></span><span class="task">Email downloaded census to client for updates (if necessary)</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item no-ease-only"><span class="timeline">75 days</span><span class="checkbox"></span><span class="task">Email downloaded census to client for updates</span><span class="date-col"><span class="date-line"></span></span></div>
+
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Follow up with client as necessary to get updated census</span><span class="date-col"><span class="date-line"></span></span></div>
+
+    <div class="checklist-item ease-only"><span class="timeline"></span><span class="checkbox"></span><span class="task">Receive updated census back from client (if necessary &mdash; and they have not updated EASE)</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item no-ease-only"><span class="timeline"></span><span class="checkbox"></span><span class="task">Receive updated census back from client</span><span class="date-col"><span class="date-line"></span></span></div>
+
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Update AS census so we can run FI quotes</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline">60 days</span><span class="checkbox"></span><span class="task">Receive renewal from medical carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline">60 days</span><span class="checkbox"></span><span class="task">Receive renewal from ancillary carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+
+  <!-- ===== QUOTE ===== -->
+  <h3 class="phase-title">Quote</h3>
+  <h4 class="sub-phase">If only quoting FormFire (FI):</h4>
+  <div class="checklist">
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Run quotes in AS</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Skip to "Options review with client"</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+  <h4 class="sub-phase">If sending to market for LargeForm (LF):</h4>
+  <div class="checklist">
+    <div class="checklist-item"><span class="timeline">59 days</span><span class="checkbox"></span><span class="task">Send census and renewal to GA to market Medical</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline">59 days</span><span class="checkbox"></span><span class="task">Send census and renewal to GA to market Ancillary</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+
+  <!-- ===== PROPOSAL ===== -->
+  <h3 class="phase-title">Proposal</h3>
+  <div class="checklist">
+    <div class="checklist-item"><span class="timeline">45 days</span><span class="checkbox"></span><span class="task">Receive quotes from GA</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline">44 days</span><span class="checkbox"></span><span class="task">Spreadsheet quotes LF and FI in AS</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+
+  <!-- ===== PRESENT / SELL ===== -->
+  <h3 class="phase-title">Present / Sell</h3>
+  <h4 class="sub-phase">Options review with client:</h4>
+  <div class="checklist">
+    <div class="checklist-item"><span class="timeline">45 days</span><span class="checkbox"></span><span class="task">Set meeting with client to review renewal options</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline">40 days</span><span class="checkbox"></span><span class="task">Have meeting with client &mdash; review options</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">If necessary, put together additional options and repeat above steps</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+
+  <!-- ===== OE MATERIALS ===== -->
+  <h3 class="phase-title">Open Enrollment Materials</h3>
+  <h4 class="sub-phase">Once client decides on plans:</h4>
+  <div class="checklist">
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Schedule Open Enrollment meeting</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline">35 days</span><span class="checkbox"></span><span class="task">Inform GA/Carrier of client's decision and request necessary ER and EE paperwork</span><span class="date-col"><span class="date-line"></span></span></div>
+
+    <div class="checklist-item ease-only"><span class="timeline"></span><span class="checkbox"></span><span class="task"><strong>Alert Laura (EASE Implementation Specialist)</strong> about the upcoming changes and timeline for OE meeting</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item ease-only"><span class="timeline"></span><span class="checkbox"></span><span class="task">Request all supporting documentation for OE meeting, EASE and AS &mdash; <strong>CC Laura</strong> so she can follow up as needed</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item ease-only"><span class="timeline"></span><span class="checkbox"></span><span class="task">Create presentation / handouts for OE meeting &mdash; <strong>send to Laura to add to EASE</strong> if desired</span><span class="date-col"><span class="date-line"></span></span></div>
+
+    <div class="checklist-item no-ease-only"><span class="timeline"></span><span class="checkbox"></span><span class="task">Request all supporting documentation for OE meeting and AS</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item no-ease-only"><span class="timeline"></span><span class="checkbox"></span><span class="task">Create presentation / handouts for OE meeting</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item no-ease-only"><span class="timeline"></span><span class="checkbox"></span><span class="task">Host open enrollment meeting &mdash; announce OE deadline to EEs</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+
+  <!-- ===== COLLECT PAPERWORK ===== -->
+  <h3 class="phase-title">Collect Paperwork</h3>
+  <div class="checklist">
+    <div class="checklist-item"><span class="timeline">33 days</span><span class="checkbox"></span><span class="task">Receive ER and EE paperwork from GA/Carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline">33 days</span><span class="checkbox"></span><span class="task">Send ER/EE paperwork to client to complete</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Send Termination template to ER for completion, for plan being replaced</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Follow up with client every / every other day as necessary until all paperwork is completed</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Schedule a call with client if necessary to review and complete paperwork</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Audit paperwork for accuracy</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item ease-only"><span class="timeline"></span><span class="checkbox"></span><span class="task">Host open enrollment meeting &mdash; announce OE deadline to EEs</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+
+  <!-- ===== SUBMIT & UPLOAD ===== -->
+  <h3 class="phase-title">Submit &amp; Upload</h3>
+  <div class="checklist">
+    <div class="checklist-item"><span class="timeline">30 days</span><span class="checkbox"></span><span class="task">Send all paperwork to GA/Carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Send termination letter to GA and ask them to hold/submit as necessary</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Confirm with GA/Carrier they have everything they need within 2 days of submission</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Follow up on implementation for timeline on completion and ID cards</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+
+  <!-- ===== REVIEW ===== -->
+  <h3 class="phase-title">Review</h3>
+  <h4 class="sub-phase">Once implementation is complete:</h4>
+  <div class="checklist">
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Email client approval and ID numbers</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Email client with address for binder check payment (if necessary)</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Update AS with accurate plan data</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Update AS with accurate EE enrollments</span><span class="date-col"><span class="date-line"></span></span></div>
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Confirm termination of replaced plan</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+
+  <!-- ===== FINAL AUDIT ===== -->
+  <h3 class="phase-title">Final Audit</h3>
+  <div class="checklist">
+    <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Audit 1st invoice or ask client to audit first invoice to make sure enrollments are accurate</span><span class="date-col"><span class="date-line"></span></span></div>
+  </div>
+
+  <!-- ===== STANDARD PAPERWORK ===== -->
+  <div class="paperwork-section">
+    <div class="paperwork-header">Standard Paperwork Checklist</div>
+    <div class="paperwork-list">
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Application</span></div>
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">ER ACH Form</span></div>
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">Void Check</span></div>
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Signed Rates</span></div>
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">LF Documents &mdash; DOH 4264 and DOH 4399</span></div>
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">Conversion Form (if required)</span></div>
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">Scanned Binder Check</span></div>
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Prior Carrier Termination Letter</span></div>
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Enrollment Census</span></div>
+      <div class="checklist-item"><span class="checkbox"></span><span class="task">EE Applications &mdash; completed and signed by ER and EE</span></div>
+    </div>
+  </div>
+
+  <!-- ===== QUOTE TRACKING ===== -->
+  <div class="carrier-section">
+    <div class="carrier-section-header">Quote Tracking</div>
+    <div class="carrier-grid">
+      <div class="carrier-col">
+        <h5>MEDICAL</h5>
+        <table id="medicalTable"></table>
+      </div>
+      <div class="carrier-col">
+        <h5>ANCILLARY</h5>
+        <table id="ancillaryTable"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- EASE Note -->
+  <div class="note ease-only"><strong>EASE Note:</strong> In this workflow, Laura (EASE Implementation Specialist) is involved during the Open Enrollment Materials phase. Ensure she is alerted, CC'd on documentation requests, and receives OE presentation materials to upload into EASE.</div>
+
+  <div class="footer">PF Compass &mdash; Internal Procedure Checklist &mdash; <span id="footerEaseLabel"></span></div>
+</div>
+
+<script>
+  let useEase = false;
+
+  function setEase(val) {
+    useEase = val;
+    document.getElementById('btnYesEase').classList.toggle('active', val);
+    document.getElementById('btnNoEase').classList.toggle('active', !val);
+  }
+
+  function formatDate(dateStr) {
+    if (!dateStr) return '';
+    const d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  }
+
+  function getCheckedValues(containerId) {
+    const checks = document.querySelectorAll('#' + containerId + ' input[type="checkbox"]:checked');
+    return Array.from(checks).map(c => c.value);
+  }
+
+  function buildCarrierTable(tableId, carriers) {
+    const table = document.getElementById(tableId);
+    if (carriers.length === 0) {
+      table.innerHTML = '<tr><td style="padding:8px 12px;color:#999;font-style:italic;">None selected</td></tr>';
+      return;
+    }
+    table.innerHTML = carriers.map(c =>
+      '<tr><td>' + c + '</td><td>Req\'d: ___</td><td>Rec\'d: ___</td></tr>'
+    ).join('');
+  }
+
+  function generate() {
+    const groupName = document.getElementById('groupName').value || '(Not specified)';
+    const renewalDate = document.getElementById('renewalDate').value;
+    const renewalFormatted = formatDate(renewalDate) || '(Not specified)';
+
+    // Cover
+    document.getElementById('coverGroupName').textContent = groupName;
+    document.getElementById('coverRenewalDate').textContent = 'Renewal: ' + renewalFormatted;
+    const badge = document.getElementById('coverEaseBadge');
+    badge.textContent = useEase ? 'YES EASE' : 'NO EASE';
+    badge.className = 'ease-badge ' + (useEase ? 'yes' : 'no');
+
+    // Title
+    document.getElementById('titleEaseLabel').textContent = useEase ? 'YES EASE' : 'NO EASE';
+    document.getElementById('footerEaseLabel').textContent = useEase ? 'YES EASE' : 'NO EASE';
+
+    // Group info
+    document.getElementById('outGroupName').textContent = groupName;
+    document.getElementById('outRenewalDate').textContent = renewalFormatted;
+    document.getElementById('outMedical').textContent = document.getElementById('carrierMedical').value || '—';
+    document.getElementById('outDental').textContent = document.getElementById('carrierDental').value || '—';
+    document.getElementById('outVision').textContent = document.getElementById('carrierVision').value || '—';
+    document.getElementById('outSTD').textContent = document.getElementById('carrierSTD').value || '—';
+    document.getElementById('outLTD').textContent = document.getElementById('carrierLTD').value || '—';
+    document.getElementById('outLife').textContent = document.getElementById('carrierLife').value || '—';
+    document.getElementById('outOther').textContent = document.getElementById('carrierOther').value || '—';
+
+    // EASE-specific items
+    document.querySelectorAll('.ease-only').forEach(el => el.style.display = useEase ? 'flex' : 'none');
+    document.querySelectorAll('.no-ease-only').forEach(el => el.style.display = useEase ? 'none' : 'flex');
+
+    // Carrier tables
+    buildCarrierTable('medicalTable', getCheckedValues('medicalCarriers'));
+    buildCarrierTable('ancillaryTable', getCheckedValues('ancillaryCarriers'));
+
+    // Show output, hide form
+    document.getElementById('inputForm').style.display = 'none';
+    document.getElementById('output').classList.add('visible');
+    window.scrollTo(0, 0);
+  }
+
+  function goBack() {
+    document.getElementById('inputForm').style.display = 'block';
+    document.getElementById('output').classList.remove('visible');
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>

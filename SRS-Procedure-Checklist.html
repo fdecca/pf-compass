@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PF Compass — Sales, Renewal & Enrollment Procedure Checklist</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.6in 0.7in;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    line-height: 1.45;
+    background: #fff;
+  }
+
+  /* Cover Page */
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    text-align: center;
+  }
+  .cover h1 {
+    font-size: 28pt;
+    color: #1b3a5c;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .cover h2 {
+    font-size: 16pt;
+    color: #4a7cb5;
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+  .cover .subtitle {
+    font-size: 11pt;
+    color: #666;
+    margin-top: 30px;
+  }
+  .cover .line {
+    width: 80px;
+    height: 3px;
+    background: #1b3a5c;
+    margin: 20px auto;
+  }
+
+  /* Section headers */
+  h2.section-title {
+    font-size: 16pt;
+    color: #1b3a5c;
+    border-bottom: 2.5px solid #1b3a5c;
+    padding-bottom: 6px;
+    margin: 0 0 16px 0;
+  }
+  h3.phase-title {
+    font-size: 12pt;
+    color: #fff;
+    background: #1b3a5c;
+    padding: 6px 14px;
+    margin: 18px 0 10px 0;
+    border-radius: 3px;
+  }
+  h4.sub-phase {
+    font-size: 10.5pt;
+    color: #1b3a5c;
+    margin: 12px 0 6px 0;
+    font-style: italic;
+  }
+
+  /* Page breaks */
+  .page-break { page-break-before: always; }
+
+  /* Enrollment Process Overview */
+  .ep-overview {
+    margin: 16px 0;
+  }
+  .ep-columns {
+    display: flex;
+    gap: 30px;
+    margin-top: 12px;
+  }
+  .ep-col {
+    flex: 1;
+    border: 1.5px solid #1b3a5c;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .ep-col-header {
+    background: #1b3a5c;
+    color: #fff;
+    text-align: center;
+    padding: 8px;
+    font-weight: 700;
+    font-size: 11pt;
+  }
+  .ep-col-sub {
+    background: #e8eef5;
+    text-align: center;
+    padding: 4px;
+    font-size: 9.5pt;
+    color: #1b3a5c;
+    font-weight: 600;
+  }
+  .ep-col ul {
+    list-style: none;
+    padding: 10px 14px;
+  }
+  .ep-col li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 10pt;
+  }
+  .ep-col li:last-child { border-bottom: none; }
+  .ep-col li::before {
+    content: "\2192";
+    color: #4a7cb5;
+    margin-right: 8px;
+    font-weight: bold;
+  }
+
+  /* Group info header for checklists */
+  .group-info {
+    border: 1.5px solid #1b3a5c;
+    border-radius: 5px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .group-info-title {
+    background: #1b3a5c;
+    color: #fff;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 11pt;
+  }
+  .group-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .group-info-field {
+    padding: 6px 14px;
+    border-bottom: 1px solid #ddd;
+    font-size: 10pt;
+  }
+  .group-info-field:nth-child(odd) { border-right: 1px solid #ddd; }
+  .group-info-field label {
+    font-weight: 600;
+    color: #1b3a5c;
+    display: inline-block;
+    min-width: 60px;
+  }
+  .group-info-field .blank {
+    display: inline-block;
+    border-bottom: 1px solid #999;
+    min-width: 160px;
+    height: 14px;
+    vertical-align: bottom;
+  }
+
+  /* Carrier grid */
+  .carrier-section {
+    margin: 14px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .carrier-section-header {
+    background: #e8eef5;
+    padding: 5px 12px;
+    font-weight: 700;
+    font-size: 10pt;
+    color: #1b3a5c;
+  }
+  .carrier-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .carrier-col h5 {
+    background: #f0f4f8;
+    padding: 4px 12px;
+    font-size: 9.5pt;
+    color: #1b3a5c;
+    border-bottom: 1px solid #ddd;
+  }
+  .carrier-col table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+  .carrier-col table td {
+    padding: 3px 12px;
+    border-bottom: 1px solid #eee;
+  }
+  .carrier-col table td:nth-child(2),
+  .carrier-col table td:nth-child(3) {
+    width: 70px;
+    border-left: 1px solid #eee;
+    text-align: center;
+    font-size: 8pt;
+    color: #888;
+  }
+  .carrier-col:first-child { border-right: 1px solid #ddd; }
+
+  /* Checklist items */
+  .checklist {
+    margin: 6px 0 6px 4px;
+  }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 4px 0;
+    gap: 8px;
+  }
+  .checkbox {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    min-width: 13px;
+    border: 1.5px solid #555;
+    border-radius: 2px;
+    margin-top: 2px;
+  }
+  .checklist-item .task {
+    flex: 1;
+    font-size: 10pt;
+  }
+  .checklist-item .timeline {
+    font-size: 8.5pt;
+    color: #fff;
+    background: #4a7cb5;
+    border-radius: 10px;
+    padding: 1px 8px;
+    white-space: nowrap;
+    min-width: 55px;
+    text-align: center;
+    height: fit-content;
+    margin-top: 1px;
+  }
+  .checklist-item .timeline:empty {
+    background: none;
+    min-width: 55px;
+  }
+
+  /* Paperwork sidebar */
+  .paperwork-section {
+    border: 1.5px solid #ccc;
+    border-radius: 4px;
+    margin: 14px 0;
+    overflow: hidden;
+  }
+  .paperwork-header {
+    background: #e8eef5;
+    padding: 5px 12px;
+    font-weight: 700;
+    font-size: 10pt;
+    color: #1b3a5c;
+  }
+  .paperwork-list {
+    padding: 8px 14px;
+    columns: 2;
+    column-gap: 20px;
+  }
+  .paperwork-list .checklist-item {
+    break-inside: avoid;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size: 8pt;
+    color: #999;
+    margin-top: 30px;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+  }
+
+  /* Note callout */
+  .note {
+    background: #fff8e1;
+    border-left: 3px solid #f0a500;
+    padding: 8px 12px;
+    margin: 10px 0;
+    font-size: 9.5pt;
+    color: #6d5a00;
+  }
+
+  /* Date completed column */
+  .date-col {
+    font-size: 8.5pt;
+    color: #888;
+    min-width: 90px;
+    text-align: right;
+  }
+  .date-line {
+    display: inline-block;
+    border-bottom: 1px solid #bbb;
+    width: 75px;
+    height: 12px;
+    vertical-align: bottom;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <h1>PF Compass</h1>
+  <div class="line"></div>
+  <h2>Sales, Renewal &amp; Enrollment<br>Procedure Checklist</h2>
+  <p class="subtitle">Internal Use Only</p>
+</div>
+
+<!-- ============================================ -->
+<!-- ENROLLMENT PROCESS OVERVIEW -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h2 class="section-title">Enrollment Process Overview</h2>
+<p style="margin-bottom:8px; font-size:10pt; color:#555;">New &amp; Renewal Groups — On or Off Cycle</p>
+
+<div class="ep-columns">
+  <div class="ep-col">
+    <div class="ep-col-header">EASE Enrollment</div>
+    <div class="ep-col-sub">Managed by Sales</div>
+    <ul>
+      <li>Complete Checklist</li>
+      <li>Present Documents</li>
+      <li>EASE Implementation</li>
+      <li>Notify AM of Completion</li>
+      <li>Submit</li>
+      <li>Upload</li>
+      <li>Review</li>
+      <li>Final Audit</li>
+    </ul>
+  </div>
+  <div class="ep-col">
+    <div class="ep-col-header">Non-EASE Enrollment</div>
+    <div class="ep-col-sub">Managed by Employer</div>
+    <ul>
+      <li>Complete Checklist</li>
+      <li>Send Documents</li>
+      <li>EASE Implementation</li>
+      <li>Notify AM of Completion</li>
+      <li>Submit</li>
+      <li>Upload</li>
+      <li>Review</li>
+      <li>Final Audit</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- NO EASE CHECKLIST -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h2 class="section-title">Small Group Procedure Checklist — NO EASE</h2>
+
+<!-- Group Info -->
+<div class="group-info">
+  <div class="group-info-title">Group Information</div>
+  <div class="group-info-grid">
+    <div class="group-info-field"><label>Group Name:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Renewal Date:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Medical:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Dental:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Vision:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>STD:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>LTD:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Life:</label> <span class="blank"></span></div>
+    <div class="group-info-field" style="grid-column: span 2;"><label>Other:</label> <span class="blank"></span></div>
+  </div>
+</div>
+
+<!-- Phase: Collect Census -->
+<h3 class="phase-title">Collect Census</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">90 days</span><span class="checkbox"></span><span class="task">Pre-renewal call with the client</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">75 days</span><span class="checkbox"></span><span class="task">Download census from AgencyShield (AS)</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">75 days</span><span class="checkbox"></span><span class="task">Email downloaded census to client for updates</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Follow up with client as necessary to get updated census</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Receive updated census back from client</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Update AS census so we can run FI quotes</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">60 days</span><span class="checkbox"></span><span class="task">Receive renewal from medical carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">60 days</span><span class="checkbox"></span><span class="task">Receive renewal from ancillary carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Quote -->
+<h3 class="phase-title">Quote</h3>
+<h4 class="sub-phase">If only quoting FormFire (FI):</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Run quotes in AS</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Skip to "Options review with client"</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+<h4 class="sub-phase">If sending to market for LargeForm (LF):</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">59 days</span><span class="checkbox"></span><span class="task">Send census and renewal to GA to market Medical</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">59 days</span><span class="checkbox"></span><span class="task">Send census and renewal to GA to market Ancillary</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Proposal -->
+<h3 class="phase-title">Proposal</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">45 days</span><span class="checkbox"></span><span class="task">Receive quotes from GA</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">44 days</span><span class="checkbox"></span><span class="task">Spreadsheet quotes LF and FI in AS</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Present / Sell -->
+<h3 class="phase-title">Present / Sell</h3>
+<h4 class="sub-phase">Options review with client:</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">45 days</span><span class="checkbox"></span><span class="task">Set meeting with client to review renewal options</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">40 days</span><span class="checkbox"></span><span class="task">Have meeting with client — review options</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">If necessary, put together additional options and repeat above steps</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: OE Materials -->
+<h3 class="phase-title">Open Enrollment Materials</h3>
+<h4 class="sub-phase">Once client decides on plans:</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Schedule Open Enrollment meeting</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">35 days</span><span class="checkbox"></span><span class="task">Inform GA/Carrier of client's decision and request necessary ER and EE paperwork</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Request all supporting documentation for OE meeting and AS</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Create presentation / handouts for OE meeting</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Host open enrollment meeting — announce OE deadline to EEs</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Collect Paperwork -->
+<h3 class="phase-title">Collect Paperwork</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">33 days</span><span class="checkbox"></span><span class="task">Receive ER and EE paperwork from GA/Carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">33 days</span><span class="checkbox"></span><span class="task">Send ER/EE paperwork to client to complete</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Send Termination template to ER for completion, for plan being replaced</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Follow up with client every / every other day as necessary until all paperwork is completed</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Schedule a call with client if necessary to review and complete paperwork</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Audit paperwork for accuracy</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Submit / Upload -->
+<h3 class="phase-title">Submit &amp; Upload</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">30 days</span><span class="checkbox"></span><span class="task">Send all paperwork to GA/Carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Send termination letter to GA and ask them to hold/submit as necessary</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Confirm with GA/Carrier they have everything they need within 2 days of submission</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Follow up on implementation for timeline on completion and ID cards</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Review -->
+<h3 class="phase-title">Review</h3>
+<h4 class="sub-phase">Once implementation is complete:</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Email client approval and ID numbers</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Email client with address for binder check payment (if necessary)</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Update AS with accurate plan data</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Update AS with accurate EE enrollments</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Confirm termination of replaced plan</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Final Audit -->
+<h3 class="phase-title">Final Audit</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Audit 1st invoice or ask client to audit first invoice to make sure enrollments are accurate</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Standard Paperwork Checklist -->
+<div class="paperwork-section">
+  <div class="paperwork-header">Standard Paperwork Checklist</div>
+  <div class="paperwork-list">
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Application</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER ACH Form</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">Void Check</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Signed Rates</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">LF Documents — DOH 4264 and DOH 4399</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">Conversion Form (if required)</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">Scanned Binder Check</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Prior Carrier Termination Letter</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Enrollment Census</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">EE Applications — completed and signed by ER and EE</span></div>
+  </div>
+</div>
+
+<!-- Carrier Quote Tracking -->
+<div class="carrier-section">
+  <div class="carrier-section-header">Quote Tracking</div>
+  <div class="carrier-grid">
+    <div class="carrier-col">
+      <h5>MEDICAL</h5>
+      <table>
+        <tr><td>Horizon</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Aetna</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>UHC</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>AmeriHealth</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Starmark</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Allstate</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Centivo</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Cigna</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+      </table>
+    </div>
+    <div class="carrier-col">
+      <h5>ANCILLARY</h5>
+      <table>
+        <tr><td>Hartford</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Principal</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Guardian</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Delta</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>SunLife</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>MOO</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>MetLife</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Humana</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Nelligan</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="footer">PF Compass &mdash; Internal Procedure Checklist &mdash; NO EASE</div>
+
+<!-- ============================================ -->
+<!-- YES EASE CHECKLIST -->
+<!-- ============================================ -->
+<div class="page-break"></div>
+<h2 class="section-title">Small Group Procedure Checklist — YES EASE</h2>
+
+<!-- Group Info -->
+<div class="group-info">
+  <div class="group-info-title">Group Information</div>
+  <div class="group-info-grid">
+    <div class="group-info-field"><label>Group Name:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Renewal Date:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Medical:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Dental:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Vision:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>STD:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>LTD:</label> <span class="blank"></span></div>
+    <div class="group-info-field"><label>Life:</label> <span class="blank"></span></div>
+    <div class="group-info-field" style="grid-column: span 2;"><label>Other:</label> <span class="blank"></span></div>
+  </div>
+</div>
+
+<!-- Phase: Collect Census -->
+<h3 class="phase-title">Collect Census</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">90 days</span><span class="checkbox"></span><span class="task">Pre-renewal call with client — <strong>ask them to ensure EASE is up to date</strong></span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">75 days</span><span class="checkbox"></span><span class="task">Confirm with ER that the EASE/census is up to date</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">75 days</span><span class="checkbox"></span><span class="task">Email downloaded census to client for updates (if necessary)</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Follow up with client as necessary to get updated census</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Receive updated census back from client (if necessary — and they have not updated EASE)</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Update AS census so we can run FI quotes</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">60 days</span><span class="checkbox"></span><span class="task">Receive renewal from medical carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">60 days</span><span class="checkbox"></span><span class="task">Receive renewal from ancillary carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Quote -->
+<h3 class="phase-title">Quote</h3>
+<h4 class="sub-phase">If only quoting FormFire (FI):</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Run quotes in AS</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Skip to "Options review with client"</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+<h4 class="sub-phase">If sending to market for LargeForm (LF):</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">59 days</span><span class="checkbox"></span><span class="task">Send census and renewal to GA to market Medical</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">59 days</span><span class="checkbox"></span><span class="task">Send census and renewal to GA to market Ancillary</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Proposal -->
+<h3 class="phase-title">Proposal</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">45 days</span><span class="checkbox"></span><span class="task">Receive quotes from GA</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">44 days</span><span class="checkbox"></span><span class="task">Spreadsheet quotes LF and FI in AS</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Present / Sell -->
+<h3 class="phase-title">Present / Sell</h3>
+<h4 class="sub-phase">Options review with client:</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">45 days</span><span class="checkbox"></span><span class="task">Set meeting with client to review renewal options</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">40 days</span><span class="checkbox"></span><span class="task">Have meeting with client — review options</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">If necessary, put together additional options and repeat above steps</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: OE Materials -->
+<h3 class="phase-title">Open Enrollment Materials</h3>
+<h4 class="sub-phase">Once client decides on plans:</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Schedule Open Enrollment meeting</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">35 days</span><span class="checkbox"></span><span class="task">Inform GA/Carrier of client's decision and request necessary ER and EE paperwork</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task"><strong>Alert Laura (EASE Implementation Specialist)</strong> about the upcoming changes and timeline for OE meeting</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Request all supporting documentation for OE meeting, EASE and AS — <strong>CC Laura</strong> so she can follow up as needed</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Create presentation / handouts for OE meeting — <strong>send to Laura to add to EASE</strong> if desired</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Collect Paperwork -->
+<h3 class="phase-title">Collect Paperwork</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">33 days</span><span class="checkbox"></span><span class="task">Receive ER and EE paperwork from GA/Carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline">33 days</span><span class="checkbox"></span><span class="task">Send ER/EE paperwork to client to complete</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Send Termination template to ER for completion, for plan being replaced</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Follow up with client every / every other day as necessary until all paperwork is completed</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Schedule a call with client if necessary to review and complete paperwork</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Audit paperwork for accuracy</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Host open enrollment meeting — announce OE deadline to EEs</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Submit / Upload -->
+<h3 class="phase-title">Submit &amp; Upload</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline">30 days</span><span class="checkbox"></span><span class="task">Send all paperwork to GA/Carrier</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Send termination letter to GA and ask them to hold/submit as necessary</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Confirm with GA/Carrier they have everything they need within 2 days of submission</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Follow up on implementation for timeline on completion and ID cards</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Review -->
+<h3 class="phase-title">Review</h3>
+<h4 class="sub-phase">Once implementation is complete:</h4>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Email client approval and ID numbers</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Email client with address for binder check payment (if necessary)</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Update AS with accurate plan data</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Update AS with accurate EE enrollments</span><span class="date-col"><span class="date-line"></span></span></div>
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Confirm termination of replaced plan</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Phase: Final Audit -->
+<h3 class="phase-title">Final Audit</h3>
+<div class="checklist">
+  <div class="checklist-item"><span class="timeline"></span><span class="checkbox"></span><span class="task">Audit 1st invoice or ask client to audit first invoice to make sure enrollments are accurate</span><span class="date-col"><span class="date-line"></span></span></div>
+</div>
+
+<!-- Standard Paperwork Checklist -->
+<div class="paperwork-section">
+  <div class="paperwork-header">Standard Paperwork Checklist</div>
+  <div class="paperwork-list">
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Application</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER ACH Form</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">Void Check</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Signed Rates</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">LF Documents — DOH 4264 and DOH 4399</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">Conversion Form (if required)</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">Scanned Binder Check</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Prior Carrier Termination Letter</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">ER Enrollment Census</span></div>
+    <div class="checklist-item"><span class="checkbox"></span><span class="task">EE Applications — completed and signed by ER and EE</span></div>
+  </div>
+</div>
+
+<!-- Carrier Quote Tracking -->
+<div class="carrier-section">
+  <div class="carrier-section-header">Quote Tracking</div>
+  <div class="carrier-grid">
+    <div class="carrier-col">
+      <h5>MEDICAL</h5>
+      <table>
+        <tr><td>Horizon</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Aetna</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>UHC</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>AmeriHealth</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Starmark</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Allstate</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Centivo</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Cigna</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+      </table>
+    </div>
+    <div class="carrier-col">
+      <h5>ANCILLARY</h5>
+      <table>
+        <tr><td>Hartford</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Principal</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Guardian</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Delta</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>SunLife</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>MOO</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>MetLife</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Humana</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+        <tr><td>Nelligan</td><td>Req'd: ___</td><td>Rec'd: ___</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="note"><strong>EASE Note:</strong> In this workflow, Laura (EASE Implementation Specialist) is involved during Open Enrollment Materials phase. Ensure she is alerted, CC'd on documentation requests, and receives OE presentation materials to upload into EASE.</div>
+
+<div class="footer">PF Compass &mdash; Internal Procedure Checklist &mdash; YES EASE</div>
+
+</body>
+</html>
